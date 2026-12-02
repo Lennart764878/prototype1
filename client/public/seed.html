@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add demo data</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    main { max-width: 820px; margin: 40px auto; display: flex; flex-direction: column; gap: 20px; }
+    pre { background: var(--panel); border: var(--line); border-radius: 12px; padding: 16px; white-space: pre-wrap; min-height: 60px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="notice">Developer tool: adds demo clients, farmers, categories and orders to the shared Firestore database
+      so every screen has something to show. The spec does not define how orders are entered yet, so this is the only
+      way to create orders for now.</p>
+    <div style="display:flex; gap:16px; flex-wrap:wrap">
+      <button class="btn" id="seed" type="button">Add demo data</button>
+      <a class="btn" href="/">Open the app</a>
+    </div>
+    <pre id="log" aria-live="polite"></pre>
+  </main>
+  <script type="module" src="/js/seed.js"></script>
+</body>
+</html>

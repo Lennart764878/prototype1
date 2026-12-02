@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// DEVELOPMENT RULES – NOT FOR PRODUCTION.
+// The spec leaves "Authentication approach and access rules" to the team.
+// Until that is decided, these rules allow reads/writes to the app's own
+// collections only, with basic shape checks, and stop working after the
+// date below. Replace them with auth-based rules before real data goes in.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function devOpen() {
+      return request.time < timestamp.date(2027, 1, 31);
+    }
+    function isText(v, max) { return v is string && v.size() <= max; }
+
+    match /clients/{id} {
+      allow read, delete: if devOpen();
+      allow create, update: if devOpen()
+        && isText(request.resource.data.name, 200)
+        && request.resource.data.name.size() > 0;
+    }
+
+    match /farmers/{id} {
+      allow read, delete: if devOpen();
+      allow create, update: if devOpen()
+        && isText(request.resource.data.company, 200)
+        && isText(request.resource.data.name, 200);
+    }
+
+    match /categories/{id} {
+      allow read, delete: if devOpen();
+      allow create: if devOpen() && isText(request.resource.data.name, 100)
+        && request.resource.data.name.size() > 0;
+    }
+
+    match /units/{id} {
+      allow read, delete: if devOpen();
+      allow create: if devOpen() && isText(request.resource.data.name, 30)
+        && request.resource.data.name.size() > 0;
+    }
+
+    match /masterlists/{id} {
+      allow read, delete: if devOpen();
+      allow create, update: if devOpen()
+        && request.resource.data.number is int
+        && request.resource.data.month is int
+        && request.resource.data.month >= 1 && request.resource.data.month <= 12
+        && request.resource.data.year is int;
+    }
+
+    match /orders/{id} {
+      // Orders come from the filled-in PDFs uploaded on Incoming 3.3; uploading a
+      // client's file again replaces their order, and an upload can be removed.
+      allow read, delete: if devOpen();
+      allow create, update: if devOpen()
+        && request.resource.data.month is int
+        && request.resource.data.year is int
+        && request.resource.data.items is list;
+    }
+  }
+}

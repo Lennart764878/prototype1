@@ -1,0 +1,43 @@
+/*
+ * Build script for the order list server.
+ *
+ * Dependencies are resolved from Maven Central. Run the server with:
+ *   gradle order
+ * and open http://localhost:8080
+ *
+ * Learn more about Gradle at https://docs.gradle.org/current/samples/
+ */
+
+plugins {
+    id 'java'
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+    implementation group: 'com.sparkjava', name: 'spark-core', version: '2.9.3'
+    implementation group: 'org.slf4j', name: 'slf4j-simple', version: '1.7.21'
+    implementation group: 'org.json', name: 'json', version: '20220320'
+    // Reads the filled-in order PDFs and writes the merged farmer PDFs
+    implementation group: 'org.apache.pdfbox', name: 'pdfbox', version: '3.0.3'
+}
+
+tasks.register('order', JavaExec) {
+    mainClass = 'OrderApp'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+jar {
+    archiveFileName = 'OrderApp.jar'
+    manifest {
+        attributes 'Main-Class': 'OrderApp'
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    // Signature files from dependencies would make the combined jar invalid
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
