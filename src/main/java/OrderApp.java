@@ -40,7 +40,8 @@ public class OrderApp {
     private static int nextMergeId = 1;
 
     public static void main(String[] args) {
-        port(8080);
+        String portValue = System.getenv("PORT");
+        port(portValue == null ? 8080 : Integer.parseInt(portValue));
 
         staticFiles.externalLocation("client/public/");
         Path indexPath = Path.of("client/index.html");

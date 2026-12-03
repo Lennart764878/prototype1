@@ -34,6 +34,7 @@ Then go to http://localhost:8080. The server must be started from the project fo
 
 - **Demo mode:** http://localhost:8080/?demo runs the same app on sample data stored in this browser's localStorage, so you can test every screen without database access. To reset the demo data, run `localStorage.removeItem("interfaceDemoDb")` in the console.
 - **Docker:** `docker build -t orderapp .` and `docker run -p 8080:8080 orderapp`.
+- **Render:** deploy the Docker image as a Render Web Service. The server uses Render's `PORT` environment variable; open the service URL with `?demo` (for example, `https://your-service.onrender.com/?demo`) to use sample data without Firestore access. Demo data is stored in each visitor's browser.
 
 After you change a client file, press Ctrl+Shift+R in the browser (the page itself is re-read on every request). After you change a Java file, stop the server and start it again.
 
